@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "uk-tn-prolog"
+version = "0.3.2"
+description = "Ukrainian text normalization written in Prolog (Scryer Prolog engine)"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[tool.maturin]
+features = ["python"]
+module-name = "uk_tn_prolog"

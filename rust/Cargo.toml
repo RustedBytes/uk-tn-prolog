@@ -1,0 +1,26 @@
+[package]
+name = "uk-tn-prolog"
+version = "0.3.2"
+edition = "2021"
+description = "Ukrainian text normalization (TN/ITN, uncertainty spans, tokenizer) written in Prolog, embedded via Scryer Prolog"
+license = "MIT"
+
+build = "build.rs"
+
+[lib]
+name = "uk_tn_prolog"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+# Python bindings (build with `maturin build --release`).
+python = ["dep:pyo3"]
+# Embedded SWI-Prolog instead of Scryer (needs libswipl; set SWIPL_LIB_DIR if
+# it is not on the default library path).
+swi = []
+
+[dependencies]
+scryer-prolog = { version = "0.10.0", default-features = false }
+pyo3 = { version = "0.25", features = ["extension-module", "abi3-py39"], optional = true }
+
+[profile.release]
+debug = false
